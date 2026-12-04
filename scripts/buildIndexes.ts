@@ -3,11 +3,13 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 
 // DPUse Framework
+import { getEncodingTypeConfigs } from '@dpuse/dpuse-shared';
 import { resolveSampleDataContentType } from '@dpuse/dpuse-development';
 
 // Types ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 interface DirectoryEntry {
+    description?: string; // What the entry holds, in words a user understands, shown with the item in the app.
     label?: string; // The name shown for the entry, given only in the application index so its files read as tables.
     name: string;
     typeId: 'folder' | 'object';
@@ -44,10 +46,25 @@ interface ManualObject {
 // header row and delimiter, and its columns (https://datapackage.org/standard/data-resource/).
 const RESOURCE_FILE_SUFFIX = '.resource.json';
 
-const { APPLICATION_LABELS, MANUAL_OBJECTS } = JSON.parse(await fs.readFile(new URL('buildIndexes_.json', import.meta.url), 'utf8')) as {
+const { APPLICATION_LABELS, DESCRIPTIONS, ENCODING_DESCRIPTIONS, ENCODING_SAMPLE_TOPICS, LANGUAGE_NAMES, MANUAL_OBJECTS } = JSON.parse(
+    await fs.readFile(new URL('buildIndexes_.json', import.meta.url), 'utf8')
+) as {
     APPLICATION_LABELS: Record<string, string>; // Labels that cannot be derived from the name, keyed by path, e.g. '/HR' is 'HR'.
+    DESCRIPTIONS: Record<string, Record<string, string>>; // Descriptions written by hand, by index and then by path.
+    ENCODING_DESCRIPTIONS: Record<string, string>; // Each encoding a sample is saved in, in plain words, e.g. 'the DOS encoding for Western European languages (cp850)'.
+    ENCODING_SAMPLE_TOPICS: Record<string, string>; // The short texts written for chardet, by the name a file gives them.
+    LANGUAGE_NAMES: Record<string, string>; // By the language code a sample's name gives.
     MANUAL_OBJECTS: ManualObject[];
 };
+
+// The encoding samples are described from their names, '<encoding>_<language>[-<text>].txt' or '<encoding>_names.csv',
+// so each says which encoding it is saved in. A sample in a folder of its own source says where it comes from.
+const ENCODING_SAMPLES_FOLDER_PATH = '/Encoding Samples';
+const ENCODING_SAMPLE_SOURCE_TEXTS: Record<string, (languageName: string) => string> = {
+    chardet: (languageName) => `${languageName} text from chardet's tests`,
+    dpuse: (languageName) => `An excerpt of the Universal Declaration of Human Rights in ${languageName}`
+};
+const ENCODING_TYPE_CONFIGS = getEncodingTypeConfigs();
 
 // Processing ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -111,6 +128,7 @@ async function buildDirectoryIndex(id: string, labels?: Record<string, string>, 
         await listDirectoryEntriesRecursively(`./public/${id}`, toplevelNames);
         addManualObjects(id, index);
         if (labels != null) addLabels(index, labels);
+        addDescriptions(index, DESCRIPTIONS[id] ?? {});
         await fs.writeFile(`./public/${id}Index.json`, JSON.stringify(index), 'utf8');
         console.info('✅ Directory index built.');
     } catch (error) {
@@ -161,6 +179,55 @@ function addLabels(index: Record<string, DirectoryEntry[]>, labels: Record<strin
             entry.label = labels[`${folderPath}/${entry.name}`] ?? constructLabel(entry);
         }
     }
+}
+
+// Describes every entry that has a description: by hand, or for an encoding sample, from its name. A description by hand
+// for an entry that is not there, or an encoding sample that cannot be described, stops the build, so a renamed file is
+// never left without its description.
+function addDescriptions(index: Record<string, DirectoryEntry[]>, descriptions: Record<string, string>): void {
+    const describedPaths = new Set<string>();
+    for (const [folderPath, entries] of Object.entries(index)) {
+        for (const entry of entries) {
+            const path = `${folderPath}/${entry.name}`;
+            const description = descriptions[path] ?? (entry.typeId === 'object' ? constructEncodingSampleDescription(folderPath, entry.name) : undefined);
+            if (description == null) continue;
+            entry.description = description;
+            describedPaths.add(path);
+        }
+    }
+    const unknownPaths = Object.keys(descriptions).filter((path) => !describedPaths.has(path));
+    if (unknownPaths.length > 0) throw new Error(`Descriptions are given for entries that are not in the index: ${unknownPaths.join(', ')}.`);
+}
+
+// Spells out the encoding a sample is saved in, and whether DPUse can read it. Undefined outside the encoding samples.
+function constructEncodingSampleDescription(folderPath: string, name: string): string | undefined {
+    if (!folderPath.startsWith(`${ENCODING_SAMPLES_FOLDER_PATH}/`)) return undefined;
+    const sourceText = ENCODING_SAMPLE_SOURCE_TEXTS[folderPath.slice(ENCODING_SAMPLES_FOLDER_PATH.length + 1)];
+    const lowerName = name.toLowerCase(); // 'shift_JIS_ja.txt' names the encoding 'shift_jis'.
+    const encodingId = Object.keys(ENCODING_DESCRIPTIONS)
+        .filter((id) => lowerName.startsWith(`${id}_`))
+        .toSorted((left, right) => right.length - left.length)[0]; // The longest match, so 'utf-8-sig' is not taken for 'utf-8'.
+    if (sourceText == null || encodingId == null) throw new Error(`The encoding sample '${folderPath}/${name}' has no encoding description.`);
+    const encodingText = ENCODING_DESCRIPTIONS[encodingId];
+    const content = name.slice(encodingId.length + 1, name.lastIndexOf('.'));
+    let contentText: string;
+    if (content === 'names') contentText = 'A small table of names and cities';
+    else {
+        const topicId = Object.keys(ENCODING_SAMPLE_TOPICS).find((id) => content.endsWith(`-${id}`));
+        const languageName = LANGUAGE_NAMES[topicId == null ? content : content.slice(0, -topicId.length - 1)];
+        if (languageName == null) throw new Error(`The encoding sample '${folderPath}/${name}' has no language name.`);
+        contentText = topicId == null ? sourceText(languageName) : `A short ${languageName} text about ${ENCODING_SAMPLE_TOPICS[topicId]}`;
+    }
+    return `${contentText}, saved in ${encodingText}. ${constructEncodingSupportText(encodingId)}`.trim();
+}
+
+// Whether DPUse can read an encoding, from the same encoding table the app uses. An extended encoding is one only the
+// decoder tool reads, because browsers cannot.
+function constructEncodingSupportText(encodingId: string): string {
+    const encodingTypeConfig = ENCODING_TYPE_CONFIGS.find(({ id }) => id === encodingId);
+    if (encodingTypeConfig == null) return "DPUse can't recognise or read this encoding.";
+    if (!encodingTypeConfig.isDecodable) return "DPUse recognises this encoding but can't read it.";
+    return encodingTypeConfig.textDecoderId == null ? "It's one of DPUse's extended encodings, which browsers can't read on their own." : '';
 }
 
 // Checks that each resource file names the table beside it, and its columns in order, because a reader matches them by

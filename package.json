@@ -1,6 +1,6 @@
 {
     "name": "dpuse-resources",
-    "version": "1.0.142",
+    "version": "1.0.143",
     "private": false,
     "description": "Sample data files.",
     "license": "MIT",
@@ -36,7 +36,7 @@
         "fsevents@2.3.3": true,
         "unrs-resolver@1.12.2": true,
         "esbuild@0.28.2": true,
-        "workerd@1.20261127.1": true
+        "workerd@1.20261201.1": true
     },
     "scripts": {
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
@@ -53,22 +53,23 @@
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.105",
-        "@dpuse/eslint-config-dpuse": "^1.1.108",
+        "@dpuse/dpuse-shared": "^1.0.269",
+        "@dpuse/eslint-config-dpuse": "^1.1.110",
         "@faker-js/faker": "^10.6.0",
         "@types/node": "^26.6.11",
         "@vitest/coverage-v8": "^5.1.2",
         "apache-arrow": "^21.2.0",
         "avsc": "^5.7.9",
         "eslint": "^10.16.0",
-        "globals": "^17.14.0",
-        "hyparquet-writer": "^0.18.1",
+        "globals": "^17.15.0",
+        "hyparquet-writer": "^0.18.3",
         "jiti": "^2.7.0",
         "jszip": "^3.10.2",
         "kd-tree-javascript": "^1.0.3",
         "npm-check-updates": "^23.1.1",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "typescript": "^6.0.3",
         "vitest": "^5.1.2",
-        "wrangler": "^4.169.0"
+        "wrangler": "^4.171.0"
     }
 }
