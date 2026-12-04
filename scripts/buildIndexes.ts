@@ -129,6 +129,12 @@ async function buildDirectoryIndex(id: string, labels?: Record<string, string>, 
         addManualObjects(id, index);
         if (labels != null) addLabels(index, labels);
         addDescriptions(index, DESCRIPTIONS[id] ?? {});
+        // GitHub's checkout dates every file at the time of the checkout, so an index written there would say every file
+        // had just changed. There the index is only checked, and the one built by the release and committed is uploaded.
+        if (process.env['GITHUB_ACTIONS'] === 'true') {
+            console.info('✅ Directory index checked. The committed index is kept.');
+            return;
+        }
         await fs.writeFile(`./public/${id}Index.json`, JSON.stringify(index), 'utf8');
         console.info('✅ Directory index built.');
     } catch (error) {
