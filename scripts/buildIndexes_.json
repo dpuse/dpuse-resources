@@ -4,16 +4,28 @@
     },
     "DESCRIPTIONS": {
         "application": {
+            "/CRM/customers.csv": "The 900 organisations that buy the company's warehouse equipment, with their industry, size, the office that serves them and when they became a customer. Their names are in Organisations.",
+            "/CRM/serviceCalls.csv": "Each call to fix a fault in a customer's equipment: the product, the engineer who attended, how severe it was, when it was opened and resolved, how many visits it took and how satisfied the customer was. A call about a fault that came back names the earlier call.",
+            "/ERP/orders.csv": "Each order a customer has placed: the product, how many units, the price of each in euros and the date.",
+            "/ERP/products.csv": "The 22 pieces of warehouse equipment the company sells, such as scanners, sensors and sorting robots, with their family, complexity, list price in euros and launch date.",
+            "/HR/Learning/courses.csv": "The training courses for service engineers: Service Fundamentals, and a certification for each product family that lasts two years.",
+            "/HR/Learning/trainingRecords.csv": "Each course a service engineer has completed, with the date, the score and, for a certification, when it expires.",
             "/HR/Workforce/engagements.csv": "Each person's time with the company: when they were hired and, for anyone who has left, when they left.",
             "/locations.csv": "The company's 20 offices around the world, with their country, city and size. Madrid is the head office.",
-            "/organisations.csv": "The fictional employer, Vilanova Global Group, S.A.",
-            "/people.csv": "Everyone the fictional company Vilanova Global Group has ever employed, about 27,000 people, with their name, birth date, gender, ethnic background and office."
+            "/organisations.csv": "The fictional employer, Vilanova Global Group, S.A., and the 900 organisations that are its customers.",
+            "/people.csv": "Everyone the fictional company Vilanova Global Group has ever employed, about 30,000 people, with their name, birth date, gender, ethnic background and office."
         },
         "fileStore": {
+            "/Application/CRM/customers.csv": "The 900 organisations that buy the company's warehouse equipment, with their industry, size, the office that serves them and when they became a customer. Their names are in Organisations.",
+            "/Application/CRM/serviceCalls.csv": "Each call to fix a fault in a customer's equipment: the product, the engineer who attended, how severe it was, when it was opened and resolved, how many visits it took and how satisfied the customer was. A call about a fault that came back names the earlier call.",
+            "/Application/ERP/orders.csv": "Each order a customer has placed: the product, how many units, the price of each in euros and the date.",
+            "/Application/ERP/products.csv": "The 22 pieces of warehouse equipment the company sells, such as scanners, sensors and sorting robots, with their family, complexity, list price in euros and launch date.",
+            "/Application/HR/Learning/courses.csv": "The training courses for service engineers: Service Fundamentals, and a certification for each product family that lasts two years.",
+            "/Application/HR/Learning/trainingRecords.csv": "Each course a service engineer has completed, with the date, the score and, for a certification, when it expires.",
             "/Application/HR/Workforce/engagements.csv": "Each person's time with the company: when they were hired and, for anyone who has left, when they left.",
             "/Application/locations.csv": "The company's 20 offices around the world, with their country, city and size. Madrid is the head office.",
-            "/Application/organisations.csv": "The fictional employer, Vilanova Global Group, S.A.",
-            "/Application/people.csv": "Everyone the fictional company Vilanova Global Group has ever employed, about 27,000 people, with their name, birth date, gender, ethnic background and office.",
+            "/Application/organisations.csv": "The fictional employer, Vilanova Global Group, S.A., and the 900 organisations that are its customers.",
+            "/Application/people.csv": "Everyone the fictional company Vilanova Global Group has ever employed, about 30,000 people, with their name, birth date, gender, ethnic background and office.",
             "/Encoding Samples/chardet/LICENSE": "The MIT licence for the test files from chardet.",
             "/Encoding Samples/chardet/README.md": "Where these test files from chardet come from, their licence, and how they're named.",
             "/Encoding Samples/dpuse/README.md": "How these encoding samples were made, and how they're named.",

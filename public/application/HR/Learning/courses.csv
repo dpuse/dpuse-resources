@@ -1,0 +1,8 @@
+"courseId","name","productFamilyId","durationHours","validityMonths"
+"CR01","Service Fundamentals","","16",""
+"CR02","Conveyor Certification","conveyors","40","24"
+"CR03","Label Printer Certification","labelPrinters","40","24"
+"CR04","Scanner Certification","scanners","40","24"
+"CR05","Sensor Certification","sensors","24","24"
+"CR06","Sorting Robot Certification","sortingRobots","40","24"
+"CR07","Storage System Certification","storageSystems","40","24"

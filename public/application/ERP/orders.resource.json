@@ -1,0 +1,46 @@
+{
+    "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+    "name": "orders",
+    "path": "orders.csv",
+    "format": "csv",
+    "mediatype": "text/csv",
+    "encoding": "utf-8",
+    "dialect": {
+        "header": true,
+        "delimiter": ","
+    },
+    "schema": {
+        "fields": [
+            {
+                "name": "orderId",
+                "title": "Order ID",
+                "type": "string"
+            },
+            {
+                "name": "customerId",
+                "title": "Customer ID",
+                "type": "string"
+            },
+            {
+                "name": "productId",
+                "title": "Product ID",
+                "type": "string"
+            },
+            {
+                "name": "quantity",
+                "title": "Quantity",
+                "type": "integer"
+            },
+            {
+                "name": "unitPrice",
+                "title": "Unit price",
+                "type": "number"
+            },
+            {
+                "name": "orderDate",
+                "title": "Order date",
+                "type": "date"
+            }
+        ]
+    }
+}

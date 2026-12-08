@@ -1,0 +1,46 @@
+{
+    "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+    "name": "customers",
+    "path": "customers.csv",
+    "format": "csv",
+    "mediatype": "text/csv",
+    "encoding": "utf-8",
+    "dialect": {
+        "header": true,
+        "delimiter": ","
+    },
+    "schema": {
+        "fields": [
+            {
+                "name": "customerId",
+                "title": "Customer ID",
+                "type": "string"
+            },
+            {
+                "name": "organisationId",
+                "title": "Organisation ID",
+                "type": "string"
+            },
+            {
+                "name": "industryId",
+                "title": "Industry",
+                "type": "string"
+            },
+            {
+                "name": "sizeTier",
+                "title": "Size tier",
+                "type": "string"
+            },
+            {
+                "name": "locationId",
+                "title": "Location ID",
+                "type": "string"
+            },
+            {
+                "name": "startDate",
+                "title": "Start date",
+                "type": "date"
+            }
+        ]
+    }
+}

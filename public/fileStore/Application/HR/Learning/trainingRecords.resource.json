@@ -1,0 +1,46 @@
+{
+    "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+    "name": "trainingRecords",
+    "path": "trainingRecords.csv",
+    "format": "csv",
+    "mediatype": "text/csv",
+    "encoding": "utf-8",
+    "dialect": {
+        "header": true,
+        "delimiter": ","
+    },
+    "schema": {
+        "fields": [
+            {
+                "name": "trainingRecordId",
+                "title": "Training record ID",
+                "type": "string"
+            },
+            {
+                "name": "personId",
+                "title": "Person ID",
+                "type": "string"
+            },
+            {
+                "name": "courseId",
+                "title": "Course ID",
+                "type": "string"
+            },
+            {
+                "name": "completionDate",
+                "title": "Completion date",
+                "type": "date"
+            },
+            {
+                "name": "expiryDate",
+                "title": "Expiry date",
+                "type": "date"
+            },
+            {
+                "name": "score",
+                "title": "Score",
+                "type": "integer"
+            }
+        ]
+    }
+}

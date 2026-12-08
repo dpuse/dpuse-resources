@@ -1,0 +1,46 @@
+{
+    "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+    "name": "products",
+    "path": "products.csv",
+    "format": "csv",
+    "mediatype": "text/csv",
+    "encoding": "utf-8",
+    "dialect": {
+        "header": true,
+        "delimiter": ","
+    },
+    "schema": {
+        "fields": [
+            {
+                "name": "productId",
+                "title": "Product ID",
+                "type": "string"
+            },
+            {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            },
+            {
+                "name": "productFamilyId",
+                "title": "Product family",
+                "type": "string"
+            },
+            {
+                "name": "complexityId",
+                "title": "Complexity",
+                "type": "string"
+            },
+            {
+                "name": "unitPrice",
+                "title": "Unit price",
+                "type": "number"
+            },
+            {
+                "name": "launchDate",
+                "title": "Launch date",
+                "type": "date"
+            }
+        ]
+    }
+}

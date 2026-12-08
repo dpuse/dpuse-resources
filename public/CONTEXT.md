@@ -18,12 +18,18 @@ generation is done with `@snaplet/copycat` (deterministic, keyed by id) rather t
 
 | File | Columns | Notes |
 |---|---|---|
-| `public/application/people.csv` | `personId, firstName, lastName, birthDate, genderId, ethnicBackgroundId, locationId` | 27,424 rows (incl. header); `personId` = `P000001`… |
+| `public/application/people.csv` | `personId, firstName, lastName, birthDate, genderId, ethnicBackgroundId, locationId` | 29,714 rows (incl. header); `personId` = `P000001`… |
 | `public/application/locations.csv` | `locationId, country, city, sizeTier` | 20 offices, `locationId` = `L01`…`L20`; `L01` = Madrid HQ |
-| `public/application/organisations.csv` | `organisationId, name` | Single row: `O001`, "Vilanova Global Group, S.A." (fictional employer) |
+| `public/application/organisations.csv` | `organisationId, name` | `O001`, "Vilanova Global Group, S.A." (fictional employer), then one row per customer, `O002`…`O901` |
 | `public/application/hr/workforce/engagements.csv` | `employmentId, personId, employerId, hireDate, terminationDate` | `employmentId` = `EM0000001`…; one row per person (no rehires yet); `terminationDate` empty = still active |
+| `public/application/CRM/customers.csv` | `customerId, organisationId, industryId, sizeTier, locationId, startDate` | 900 customers, `customerId` = `C00001`…; the name is in `organisations.csv`; `locationId` is the office that serves them |
+| `public/application/CRM/serviceCalls.csv` | `serviceCallId, customerId, productId, personId, severityId, openedDate, resolvedDate, visitCount, satisfactionScore, previousServiceCallId` | 13,662 calls, `serviceCallId` = `SC0000001`…; `personId` is the engineer; an open call has no `resolvedDate` or `visitCount`; `previousServiceCallId` is set when a fault came back |
+| `public/application/ERP/products.csv` | `productId, name, productFamilyId, complexityId, unitPrice, launchDate` | 22 products in 6 families, `productId` = `PR001`…; prices in euros |
+| `public/application/ERP/orders.csv` | `orderId, customerId, productId, quantity, unitPrice, orderDate` | 10,684 orders, one product each, `orderId` = `OR0000001`… |
+| `public/application/HR/Learning/courses.csv` | `courseId, name, productFamilyId, durationHours, validityMonths` | 7 courses, `courseId` = `CR01`…: Service Fundamentals and one certification per product family |
+| `public/application/HR/Learning/trainingRecords.csv` | `trainingRecordId, personId, courseId, completionDate, expiryDate, score` | 1,658 records for the 293 service engineers, `trainingRecordId` = `TR0000001`… |
 
-Latest generation run: 27,423 people ever hired, **16,325 currently active** (within the 15k–20k target).
+Latest generation run (2026-12-08): 29,713 people ever hired, **17,498 currently active** (within the 15k–20k target).
 
 ## Generator
 
@@ -59,6 +65,26 @@ Latest generation run: 27,423 people ever hired, **16,325 currently active** (wi
 Madrid (HQ, largest) and Barcelona in Spain; major hubs in London, New York, Mexico City; medium offices in
 Paris, Berlin, Milan, Lisbon, Amsterdam, São Paulo, Bogotá, Singapore, Tokyo, Mumbai, Dubai; small satellites
 in Dublin, Buenos Aires, Sydney, Johannesburg. Full list with country/city/sizeTier in `locations.csv`.
+
+## Sales and service (added 2026-12-08)
+
+The same script also generates what the company sells and services, in `generateSalesAndService`, after the workforce.
+It exists to support the documentation's worked example: does training service engineers pay off? Do trained
+engineers fix more service calls on the first visit, and do the customers they help order again? The answer needs all
+three areas: HR (people, engagements, training), CRM (customers, service calls) and ERP (products, orders).
+
+- **Reuses the existing data.** A service engineer is one of the generated people (1% of them, by `personId`), active
+  only between their hire and termination dates. A customer is an organisation, served by one of the 20 locations.
+- **Runs month by month**, in the order things happen: faults in what customers already own, the calls about them, then
+  new orders. A customer's `goodwill` rises with good service and falls with poor service, and scales how often it orders.
+- **Patterns built in**, all tunable from the constants at the top of the script:
+  - A first-visit fix is more likely when the engineer is certified on the product's family, most of all on complex
+    products (about 74% against 48%), and with longer tenure. The certification's effect fades after a year.
+  - The dispatcher prefers certified engineers, so a plain trained-against-untrained comparison is confounded, as in
+    real data. The same engineers before and after their first certification show about 69% against 81%.
+  - A call that needs more visits takes longer, scores lower on satisfaction and is more likely to come back.
+  - Customers with poor service order less the following year, in every size tier.
+- **Repeatable.** Every value is drawn from a hash of its key, so a run on the same day reproduces the files exactly.
 
 ## Key decisions already made (don't re-ask)
 
