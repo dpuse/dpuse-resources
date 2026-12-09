@@ -52,7 +52,7 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.109",
+        "@dpuse/dpuse-development": "^1.1.111",
         "@dpuse/dpuse-shared": "^1.0.270",
         "@dpuse/eslint-config-dpuse": "^1.1.110",
         "@faker-js/faker": "^10.6.0",
