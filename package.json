@@ -1,6 +1,6 @@
 {
     "name": "dpuse-resources",
-    "version": "1.0.146",
+    "version": "1.0.147",
     "private": false,
     "description": "Sample data files.",
     "license": "MIT",
@@ -34,9 +34,8 @@
     "prettier": "@dpuse/dpuse-development/prettierrc",
     "allowScripts": {
         "fsevents@2.3.3": true,
-        "unrs-resolver@1.12.2": true,
         "esbuild@0.28.2": true,
-        "workerd@1.20261203.1": true
+        "workerd@1.20261216.1": true
     },
     "scripts": {
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
@@ -52,24 +51,24 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.111",
-        "@dpuse/dpuse-shared": "^1.0.270",
-        "@dpuse/eslint-config-dpuse": "^1.1.110",
+        "@dpuse/dpuse-development": "^1.1.123",
+        "@dpuse/dpuse-shared": "^1.0.282",
+        "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@faker-js/faker": "^10.6.0",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "@vitest/coverage-v8": "^5.1.2",
         "apache-arrow": "^21.2.0",
         "avsc": "^5.7.9",
-        "eslint": "^10.16.0",
+        "eslint": "^10.17.0",
         "globals": "^17.15.0",
-        "hyparquet-writer": "^0.18.6",
+        "hyparquet-writer": "^0.18.10",
         "jiti": "^2.7.0",
         "jszip": "^3.10.2",
         "kd-tree-javascript": "^1.0.3",
         "npm-check-updates": "^23.1.1",
-        "prettier": "^3.10.2",
+        "prettier": "^3.10.3",
         "typescript": "^6.0.3",
         "vitest": "^5.1.2",
-        "wrangler": "^4.171.1"
+        "wrangler": "^4.176.0"
     }
 }

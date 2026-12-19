@@ -41,8 +41,8 @@ async function transformLanguageData() {
     await fs.writeFile('./data/perLanguages.json', JSON.stringify(languages, null, 4), 'utf-8');
 
     console.log('∑ Language count (ISO 639-3):', languages.length);
-    console.log('∑ Language count (ISO 639-2):', languages.filter((l) => !!l.idB).length);
-    console.log('∑ Language count (ISO 639-1):', languages.filter((l) => !!l.id2).length);
+    console.log('∑ Language count (ISO 639-2):', languages.filter((l) => l.idB).length);
+    console.log('∑ Language count (ISO 639-1):', languages.filter((l) => l.id2).length);
 }
 
 // GeoNames lists some ISO 639-2 codes as a pair, e.g. 'fre / fra*'. The bibliographic code is the one between the '/'
